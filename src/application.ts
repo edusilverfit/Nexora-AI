@@ -10,6 +10,8 @@ export interface DatabaseClient {
 
 export interface AppOptions {
   prisma?: DatabaseClient | null;
+  getPrisma?: () => Promise<DatabaseClient | null>;
+  disconnect?: () => Promise<void>;
 }
 
 export async function registerRoutes(
@@ -28,15 +30,19 @@ export async function registerRoutes(
   }));
 
   app.get('/health/db', async (_request, reply) => {
-    if (!prisma) {
-      return reply.code(503).send({
-        status: 'unavailable',
-        database: 'not_configured',
-      });
-    }
-
     try {
-      await prisma.$queryRaw`SELECT 1`;
+      const database = options.getPrisma
+        ? await options.getPrisma()
+        : prisma;
+
+      if (!database) {
+        return reply.code(503).send({
+          status: 'unavailable',
+          database: 'not_configured',
+        });
+      }
+
+      await database.$queryRaw`SELECT 1`;
 
       return {
         status: 'ok',
@@ -53,6 +59,11 @@ export async function registerRoutes(
   });
 
   app.addHook('onClose', async () => {
+    if (options.disconnect) {
+      await options.disconnect();
+      return;
+    }
+
     await prisma?.$disconnect();
   });
 }
