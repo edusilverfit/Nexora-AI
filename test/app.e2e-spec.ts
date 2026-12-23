@@ -1,5 +1,6 @@
-﻿import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildApp } from '../src/app.js';
+import Fastify from 'fastify';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { registerRoutes } from '../src/application.js';
 
 describe('Fastify API', () => {
   afterEach(() => {
@@ -7,7 +8,8 @@ describe('Fastify API', () => {
   });
 
   it('GET / should return Hello World!', async () => {
-    const app = buildApp();
+    const app = Fastify({ logger: false });
+    await registerRoutes(app);
 
     try {
       const response = await app.inject({
@@ -23,7 +25,8 @@ describe('Fastify API', () => {
   });
 
   it('GET /health should return healthy status', async () => {
-    const app = buildApp();
+    const app = Fastify({ logger: false });
+    await registerRoutes(app);
 
     try {
       const response = await app.inject({
@@ -42,7 +45,8 @@ describe('Fastify API', () => {
   });
 
   it('GET /health/db should report an unconfigured database', async () => {
-    const app = buildApp();
+    const app = Fastify({ logger: false });
+    await registerRoutes(app);
 
     try {
       const response = await app.inject({
@@ -64,7 +68,8 @@ describe('Fastify API', () => {
     const queryRaw = vi.fn().mockResolvedValue(1);
     const disconnect = vi.fn().mockResolvedValue(undefined);
 
-    const app = buildApp({
+    const app = Fastify({ logger: false });
+    await registerRoutes(app, {
       prisma: {
         $queryRaw: queryRaw as never,
         $disconnect: disconnect,
@@ -94,7 +99,8 @@ describe('Fastify API', () => {
     const queryRaw = vi.fn().mockRejectedValue(new Error('Connection failed'));
     const disconnect = vi.fn().mockResolvedValue(undefined);
 
-    const app = buildApp({
+    const app = Fastify({ logger: false });
+    await registerRoutes(app, {
       prisma: {
         $queryRaw: queryRaw as never,
         $disconnect: disconnect,
