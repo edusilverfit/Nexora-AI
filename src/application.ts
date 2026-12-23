@@ -14,10 +14,10 @@ export interface AppOptions {
   disconnect?: () => Promise<void>;
 }
 
-export async function registerRoutes(
+export function registerRoutes(
   app: FastifyInstance,
   options: AppOptions = {},
-): Promise<void> {
+): void {
   const prisma = options.prisma ?? null;
 
   app.get('/', async (_request, reply) => {
