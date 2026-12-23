@@ -9,7 +9,7 @@ describe('Fastify API', () => {
 
   it('GET / should return Hello World!', async () => {
     const app = Fastify({ logger: false });
-    await registerRoutes(app);
+    registerRoutes(app);
 
     try {
       const response = await app.inject({
@@ -26,7 +26,7 @@ describe('Fastify API', () => {
 
   it('GET /health should return healthy status', async () => {
     const app = Fastify({ logger: false });
-    await registerRoutes(app);
+    registerRoutes(app);
 
     try {
       const response = await app.inject({
@@ -46,7 +46,7 @@ describe('Fastify API', () => {
 
   it('GET /health/db should report an unconfigured database', async () => {
     const app = Fastify({ logger: false });
-    await registerRoutes(app);
+    registerRoutes(app);
 
     try {
       const response = await app.inject({
@@ -69,7 +69,7 @@ describe('Fastify API', () => {
     const disconnect = vi.fn().mockResolvedValue(undefined);
 
     const app = Fastify({ logger: false });
-    await registerRoutes(app, {
+    registerRoutes(app, {
       prisma: {
         $queryRaw: queryRaw as never,
         $disconnect: disconnect,
@@ -100,7 +100,7 @@ describe('Fastify API', () => {
     const disconnect = vi.fn().mockResolvedValue(undefined);
 
     const app = Fastify({ logger: false });
-    await registerRoutes(app, {
+    registerRoutes(app, {
       prisma: {
         $queryRaw: queryRaw as never,
         $disconnect: disconnect,
