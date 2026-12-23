@@ -1,29 +1,119 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
-import request from 'supertest';
-import { App } from 'supertest/types.js';
-import { AppModule } from './../src/app.module.js';
+﻿import { afterEach, describe, expect, it, vi } from 'vitest';
+import { buildApp } from '../src/app.js';
 
-describe('AppController (e2e)', () => {
-  let app: INestApplication<App>;
-
-  beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    app = moduleFixture.createNestApplication();
-    await app.init();
+describe('Fastify API', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  it('GET / should return Hello World!', async () => {
+    const app = buildApp();
+
+    try {
+      const response = await app.inject({
+        method: 'GET',
+        url: '/',
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toBe('Hello World!');
+    } finally {
+      await app.close();
+    }
   });
 
-  afterEach(async () => {
-    await app.close();
+  it('GET /health should return healthy status', async () => {
+    const app = buildApp();
+
+    try {
+      const response = await app.inject({
+        method: 'GET',
+        url: '/health',
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.json()).toEqual({
+        status: 'ok',
+        service: 'nexora-ai-api',
+      });
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('GET /health/db should report an unconfigured database', async () => {
+    const app = buildApp();
+
+    try {
+      const response = await app.inject({
+        method: 'GET',
+        url: '/health/db',
+      });
+
+      expect(response.statusCode).toBe(503);
+      expect(response.json()).toEqual({
+        status: 'unavailable',
+        database: 'not_configured',
+      });
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('GET /health/db should report a connected database', async () => {
+    const queryRaw = vi.fn().mockResolvedValue(1);
+    const disconnect = vi.fn().mockResolvedValue(undefined);
+
+    const app = buildApp({
+      prisma: {
+        $queryRaw: queryRaw as never,
+        $disconnect: disconnect,
+      },
+    });
+
+    try {
+      const response = await app.inject({
+        method: 'GET',
+        url: '/health/db',
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.json()).toEqual({
+        status: 'ok',
+        database: 'connected',
+      });
+      expect(queryRaw).toHaveBeenCalledOnce();
+    } finally {
+      await app.close();
+    }
+
+    expect(disconnect).toHaveBeenCalledOnce();
+  });
+
+  it('GET /health/db should handle a database connection failure', async () => {
+    const queryRaw = vi.fn().mockRejectedValue(new Error('Connection failed'));
+    const disconnect = vi.fn().mockResolvedValue(undefined);
+
+    const app = buildApp({
+      prisma: {
+        $queryRaw: queryRaw as never,
+        $disconnect: disconnect,
+      },
+    });
+
+    try {
+      const response = await app.inject({
+        method: 'GET',
+        url: '/health/db',
+      });
+
+      expect(response.statusCode).toBe(503);
+      expect(response.json()).toEqual({
+        status: 'error',
+        database: 'disconnected',
+      });
+    } finally {
+      await app.close();
+    }
   });
 });
