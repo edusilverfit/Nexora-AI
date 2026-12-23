@@ -1,23 +1,47 @@
 import 'dotenv/config';
 import Fastify from 'fastify';
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from './generated/prisma/client.js';
+import type { DatabaseClient } from './application.js';
 import { registerRoutes } from './application.js';
 
 const connectionString = process.env.DATABASE_URL;
 
-const prisma = connectionString
-  ? new PrismaClient({
-      adapter: new PrismaPg({ connectionString }),
-    })
-  : null;
+let prisma: DatabaseClient | null = null;
+let prismaPromise: Promise<DatabaseClient | null> | null = null;
+
+const getPrisma = async (): Promise<DatabaseClient | null> => {
+  if (!connectionString) {
+    return null;
+  }
+
+  if (!prismaPromise) {
+    prismaPromise = (async () => {
+      const [{ PrismaPg }, { PrismaClient }] = await Promise.all([
+        import('@prisma/adapter-pg'),
+        import('./generated/prisma/client.js'),
+      ]);
+
+      prisma = new PrismaClient({
+        adapter: new PrismaPg({ connectionString }),
+      }) as unknown as DatabaseClient;
+
+      return prisma;
+    })();
+  }
+
+  return prismaPromise;
+};
 
 const app = Fastify({
   logger: true,
   trustProxy: true,
 });
 
-await registerRoutes(app, { prisma });
+await registerRoutes(app, {
+  getPrisma,
+  disconnect: async () => {
+    await prisma?.$disconnect();
+  },
+});
 
 const port = Number(process.env.PORT ?? 3000);
 
