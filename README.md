@@ -1,132 +1,641 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Nexora AI
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+**Plataforma SaaS de atendimento, automação e inteligência artificial para empresas.**
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+O Nexora AI é uma plataforma projetada para centralizar o relacionamento com clientes, automatizar processos de atendimento e disponibilizar recursos de inteligência artificial em um ambiente multiempresa (multi-tenant).
 
-## Description
+A proposta é atender empresas de diferentes segmentos, incluindo comércio, prestadores de serviços, clínicas, imobiliárias, academias, escritórios e outras organizações que precisam melhorar seus processos de comunicação e relacionamento com clientes.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+O projeto está em desenvolvimento, com a fundação do backend em processo de estruturação e validação.
 
-## Project setup
+---
 
-```bash
-$ npm install
+## Sumário
+
+- [Visão geral](#visão-geral)
+- [Objetivos do projeto](#objetivos-do-projeto)
+- [Funcionalidades planejadas](#funcionalidades-planejadas)
+- [Arquitetura tecnológica](#arquitetura-tecnológica)
+- [Arquitetura multiempresa](#arquitetura-multiempresa)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Requisitos](#requisitos)
+- [Instalação](#instalação)
+- [Configuração do ambiente](#configuração-do-ambiente)
+- [Executando o backend](#executando-o-backend)
+- [Endpoints disponíveis](#endpoints-disponíveis)
+- [Banco de dados e Prisma](#banco-de-dados-e-prisma)
+- [Testes e qualidade](#testes-e-qualidade)
+- [Segurança](#segurança)
+- [Estratégia de desenvolvimento](#estratégia-de-desenvolvimento)
+- [Estado atual do projeto](#estado-atual-do-projeto)
+- [Roadmap](#roadmap)
+- [Contribuição e manutenção](#contribuição-e-manutenção)
+
+---
+
+## Visão geral
+
+O Nexora AI será uma solução SaaS multiempresa na qual diferentes organizações poderão utilizar uma mesma plataforma, mantendo seus usuários, clientes, departamentos, conversas e configurações isolados.
+
+A plataforma terá como objetivo oferecer:
+
+- Centralização dos canais de atendimento.
+- Gerenciamento de clientes.
+- Atendimento com assistência de inteligência artificial.
+- Automação de processos e tarefas.
+- Gerenciamento de equipes e departamentos.
+- Controle de usuários e permissões.
+- Integrações com serviços externos.
+- Gestão comercial e financeira da assinatura SaaS.
+
+A arquitetura será desenvolvida para permitir evolução modular, escalabilidade e manutenção independente dos diferentes componentes do sistema.
+
+## Objetivos do projeto
+
+1. Desenvolver uma plataforma SaaS que possa atender empresas de diferentes segmentos.
+2. Implementar isolamento rigoroso de dados entre organizações.
+3. Disponibilizar ferramentas de atendimento e relacionamento com clientes.
+4. Integrar modelos de inteligência artificial aos fluxos de atendimento.
+5. Automatizar tarefas repetitivas e processos operacionais.
+6. Criar uma estrutura comercial baseada em planos e assinaturas.
+7. Desenvolver uma interface web intuitiva e responsiva.
+
+---
+
+## Funcionalidades planejadas
+
+As funcionalidades abaixo representam o escopo previsto do produto. Sua inclusão nesta documentação não significa que já estejam implementadas.
+
+### 1. Gestão de organizações
+
+- Cadastro de empresas.
+- Identificação por nome e slug.
+- Gerenciamento de organizações.
+- Controle de situação da organização.
+- Associação de usuários às organizações.
+- Isolamento de dados por organização.
+
+### 2. Usuários e permissões
+
+- Cadastro e autenticação de usuários.
+- Recuperação e redefinição de senha.
+- Gerenciamento de sessões.
+- Associação de usuários a diferentes organizações.
+- Controle de permissões por organização.
+
+Papéis inicialmente previstos:
+
+| Papel | Responsabilidade |
+|---|---|
+| OWNER | Proprietário da organização |
+| ADMIN | Administração da organização |
+| MANAGER | Gerenciamento operacional |
+| AGENT | Atendimento e operação |
+
+### 3. Gestão de clientes
+
+- Cadastro de clientes.
+- Atualização de informações.
+- Histórico de relacionamento.
+- Identificação por e-mail e telefone.
+- Associação dos clientes à organização correspondente.
+
+### 4. Atendimento e conversas
+
+- Gerenciamento de conversas.
+- Histórico de mensagens.
+- Organização das filas de atendimento.
+- Distribuição de conversas entre atendentes.
+- Associação de conversas a clientes.
+- Controle de status e responsáveis.
+
+### 5. Inteligência artificial
+
+- Agentes de inteligência artificial.
+- Assistência automatizada no atendimento.
+- Contextualização das conversas.
+- Integração com provedores de modelos de linguagem.
+- Configuração de comportamento dos agentes.
+- Possibilidade de transferência para atendimento humano.
+
+### 6. Automações
+
+- Fluxos automatizados.
+- Gatilhos e condições.
+- Ações configuráveis.
+- Respostas automáticas.
+- Integrações com serviços externos.
+- Execução de processos conforme eventos.
+
+### 7. Canais e integrações
+
+A arquitetura prevê integração gradual com canais e serviços externos, como:
+
+- WhatsApp.
+- E-mail.
+- APIs de terceiros.
+- Outros canais de comunicação.
+
+Cada integração deverá respeitar as credenciais, permissões e configurações da organização correspondente.
+
+### 8. Gestão comercial
+
+- Planos de assinatura.
+- Controle de limites por plano.
+- Assinaturas por organização.
+- Integração com gateways de pagamento.
+- Controle de pagamentos.
+- Histórico financeiro.
+- Gerenciamento de situação das assinaturas.
+
+---
+
+## Arquitetura tecnológica
+
+O projeto utiliza uma arquitetura baseada em tecnologias modernas do ecossistema Node.js.
+
+| Tecnologia | Finalidade |
+|---|---|
+| Node.js | Ambiente de execução |
+| TypeScript | Linguagem principal |
+| Fastify 5 | Framework HTTP |
+| Prisma ORM 7 | Mapeamento objeto-relacional |
+| PostgreSQL | Banco de dados |
+| Neon | PostgreSQL gerenciado |
+| Zod | Validação de dados |
+| Vitest | Testes automatizados |
+| Oxlint | Análise estática |
+| Prettier | Formatação de código |
+
+### Backend
+
+O backend é desenvolvido com Fastify e TypeScript.
+
+A arquitetura utiliza separação entre inicialização do servidor e registro das rotas, permitindo maior facilidade de manutenção e testes.
+
+### Banco de dados
+
+O PostgreSQL é utilizado como banco relacional.
+
+O Prisma ORM é responsável pela definição do modelo de dados, geração do cliente e gerenciamento de migrations.
+
+### Frontend
+
+O frontend ainda não foi iniciado.
+
+Sua implementação será realizada após a consolidação das principais funcionalidades e contratos da API.
+
+---
+
+## Arquitetura multiempresa
+
+O Nexora AI utiliza o conceito de multi-tenancy.
+
+Cada empresa será representada por uma organização independente dentro da plataforma.
+
+A estrutura inicial do banco contempla os seguintes modelos:
+
+| Modelo | Responsabilidade |
+|---|---|
+| Organization | Organizações cadastradas |
+| User | Usuários da plataforma |
+| Membership | Associação entre usuários e organizações |
+| Customer | Clientes de cada organização |
+| Department | Departamentos de cada organização |
+
+### Isolamento de dados
+
+O isolamento é um requisito fundamental da arquitetura.
+
+As consultas e operações relacionadas a dados empresariais deverão considerar o `organizationId` da organização autenticada.
+
+A autorização deverá ser validada no backend, não apenas na interface.
+
+As restrições do banco de dados complementam essa proteção, mas não substituem as verificações de autorização.
+
+### Papéis e permissões
+
+As permissões são associadas ao relacionamento entre usuário e organização.
+
+Isso permite que um mesmo usuário participe de diferentes organizações com papéis distintos.
+
+---
+
+## Estrutura do projeto
+
+Estrutura conhecida do backend:
+
+```text
+Nexora-AI/
+│
+├── prisma/
+│   ├── migrations/
+│   ├── schema.prisma
+│   └── prisma7.config.ts
+│
+├── src/
+│   ├── ai/
+│   ├── auth/
+│   ├── channels/
+│   ├── conversations/
+│   ├── customers/
+│   ├── departments/
+│   ├── messages/
+│   ├── users/
+│   ├── generated/
+│   ├── application.ts
+│   └── server.ts
+│
+├── test/
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
 
-## Compile and run the project
+**Observação:** os diretórios de módulos representam a organização planejada do código. Nem todos possuem implementações funcionais neste estágio.
+
+O cliente Prisma gerado fica em `src/generated/prisma/` e não deve ser editado manualmente.
+
+---
+
+## Requisitos
+
+Para executar o backend localmente, são necessários:
+
+- Node.js compatível com as dependências do projeto.
+- npm.
+- Git.
+- PostgreSQL acessível, localmente ou por um serviço gerenciado.
+- Variável de ambiente `DATABASE_URL` quando forem utilizadas operações de banco de dados.
+
+---
+
+## Instalação
+
+Clone o repositório:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone https://github.com/edusilverfit/Nexora-AI.git
 ```
 
-## Run tests
+Entre na pasta do projeto:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cd Nexora-AI
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Instale as dependências:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+O processo de instalação também executa a geração do Prisma Client por meio do script `postinstall`.
 
-## Observability
+---
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+## Configuração do ambiente
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+Crie um arquivo `.env` na raiz do backend.
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+Exemplo:
 
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+```env
+DATABASE_URL="postgresql://usuario:senha@host:5432/database?sslmode=require"
+PORT=3000
+```
+
+Substitua os valores de exemplo pelas credenciais correspondentes ao seu ambiente.
+
+### Segurança das variáveis
+
+- Nunca versione arquivos `.env`.
+- Nunca publique senhas ou tokens.
+- Não inclua credenciais diretamente no código.
+- Utilize variáveis de ambiente nos ambientes de desenvolvimento e produção.
+- Não compartilhe URLs de conexão completas em logs, capturas de tela ou documentação pública.
+
+---
+
+## Executando o backend
+
+### Desenvolvimento
 
 ```bash
-$ npx @nestjs/observe link
+npm run start:dev
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+O comando utiliza `tsx watch` para reiniciar o servidor durante alterações nos arquivos TypeScript.
 
-Or do it by hand:
+### Execução local
 
 ```bash
-$ npm install @nestjs/observe
+npm run start
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+### Verificação de tipos
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+```bash
+npm run build
+```
 
-## Resources
+Atualmente, esse comando executa `tsc --noEmit`: verifica os tipos sem gerar arquivos JavaScript de distribuição.
 
-Check out a few resources that may come in handy when working with NestJS:
+A compilação de produção deverá ser configurada em uma etapa posterior.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+---
 
-## Support
+## Endpoints disponíveis
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+No estágio atual, a API possui os seguintes endpoints:
 
-## Stay in touch
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/` | Verificação básica da API |
+| GET | `/health` | Estado da aplicação |
+| GET | `/health/db` | Verificação da conexão com o banco |
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### GET /
 
-## License
+Retorna uma resposta textual básica para confirmar que a API está respondendo.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### GET /health
+
+Retorna informações sobre o estado da aplicação.
+
+### GET /health/db
+
+Verifica a disponibilidade da conexão com o PostgreSQL.
+
+Se o banco não estiver configurado ou estiver indisponível, o endpoint retorna HTTP 503.
+
+---
+
+## Banco de dados e Prisma
+
+O schema principal está localizado em:
+
+```text
+prisma/schema.prisma
+```
+
+A configuração do Prisma 7 está localizada em:
+
+```text
+prisma7.config.ts
+```
+
+As migrations são armazenadas em:
+
+```text
+prisma/migrations/
+```
+
+### Validar o schema
+
+```bash
+npx prisma validate --config prisma7.config.ts
+```
+
+### Gerar o Prisma Client
+
+```bash
+npx prisma generate --config prisma7.config.ts
+```
+
+### Consultar o estado das migrations
+
+```bash
+npx prisma migrate status --config prisma7.config.ts
+```
+
+### Aplicar migrations existentes
+
+```bash
+npx prisma migrate deploy --config prisma7.config.ts
+```
+
+**Atenção:** a aplicação de migrations altera a estrutura do banco. Antes de executar esse comando, revise o SQL, confirme o ambiente de destino e verifique as condições de preservação dos dados.
+
+Não execute `migrate reset`, operações de `DROP` ou recriações do banco de produção como procedimento de rotina.
+
+As migrations devem ser versionadas e revisadas antes de sua aplicação.
+
+---
+
+## Testes e qualidade
+
+O projeto utiliza Vitest para testes automatizados.
+
+### Executar testes
+
+```bash
+npm test
+```
+
+### Executar testes em modo de observação
+
+```bash
+npm run test:watch
+```
+
+### Executar testes com cobertura
+
+```bash
+npm run test:cov
+```
+
+### Executar testes e2e
+
+```bash
+npm run test:e2e
+```
+
+### Executar análise estática
+
+```bash
+npm run lint
+```
+
+### Formatar arquivos
+
+```bash
+npm run format
+```
+
+Os testes devem acompanhar a implementação de cada módulo, incluindo cenários de sucesso, falha, autorização e isolamento entre organizações.
+
+---
+
+## Segurança
+
+A segurança será tratada como requisito estrutural da plataforma.
+
+Diretrizes:
+
+1. Validar entradas recebidas pela API.
+2. Implementar autenticação e autorização.
+3. Proteger credenciais e informações sensíveis.
+4. Aplicar isolamento de dados por organização.
+5. Utilizar consultas parametrizadas.
+6. Restringir permissões conforme o papel do usuário.
+7. Registrar erros sem expor informações confidenciais.
+8. Proteger operações administrativas e financeiras.
+9. Revisar dependências e vulnerabilidades.
+10. Testar cenários de acesso indevido entre organizações.
+
+A autorização deverá ser aplicada no backend em todas as operações que envolvam recursos pertencentes a uma organização.
+
+---
+
+## Estratégia de desenvolvimento
+
+O desenvolvimento seguirá uma abordagem incremental.
+
+A prioridade é consolidar o backend antes de iniciar o frontend.
+
+Ordem prevista:
+
+1. Fundação multiempresa e integridade do banco.
+2. Autenticação e recuperação de senha.
+3. Organizações e memberships.
+4. Usuários e permissões.
+5. Gestão de clientes e departamentos.
+6. Conversas e mensagens.
+7. Integração com inteligência artificial.
+8. Canais de atendimento.
+9. Automações.
+10. Planos, assinaturas e pagamentos.
+11. Frontend.
+12. Testes integrados e preparação comercial.
+
+Cada etapa deverá passar por revisão técnica e testes antes de avançar para a próxima.
+
+---
+
+## Estado atual do projeto
+
+**Fase: construção e validação da fundação do backend.**
+
+### Implementado ou validado
+
+- Estrutura inicial do servidor Fastify.
+- Inicialização do servidor com TypeScript.
+- Endpoints básicos de saúde.
+- Integração estrutural com Prisma 7.
+- Configuração do PostgreSQL via variável de ambiente.
+- Schema inicial multiempresa.
+- Geração do Prisma Client.
+- Testes automatizados básicos.
+- Verificação de tipos.
+- Análise estática sem avisos ou erros na última validação registrada.
+
+### Em revisão ou pendente
+
+- Auditoria completa da migration multiempresa.
+- Aplicação controlada da migration no banco.
+- Implementação de autenticação.
+- Implementação dos serviços e rotas de negócio.
+- Implementação das permissões e isolamento multiempresa no backend.
+- Integração funcional com provedores de IA.
+- Integrações com canais de atendimento.
+- Automações.
+- Assinaturas e pagamentos.
+- Frontend.
+- Testes completos de segurança e integração.
+- Preparação para disponibilização comercial.
+
+Os resultados de testes e validações devem ser atualizados conforme novas execuções forem realizadas.
+
+---
+
+## Roadmap
+
+### Fase 1 — Fundação do backend
+
+- [x] Migração da estrutura para Fastify.
+- [x] Configuração inicial do Prisma.
+- [x] Configuração inicial do PostgreSQL.
+- [x] Schema multiempresa.
+- [ ] Auditoria e aplicação da migration multiempresa.
+
+### Fase 2 — Identidade e acesso
+
+- [ ] Cadastro de usuários.
+- [ ] Login.
+- [ ] Recuperação de senha.
+- [ ] Controle de sessões.
+- [ ] Organizações.
+- [ ] Memberships e permissões.
+
+### Fase 3 — Operação e atendimento
+
+- [ ] Clientes.
+- [ ] Departamentos.
+- [ ] Conversas.
+- [ ] Mensagens.
+- [ ] Filas de atendimento.
+- [ ] Distribuição de atendimentos.
+
+### Fase 4 — Inteligência e automação
+
+- [ ] Agentes de IA.
+- [ ] Integração com provedores de modelos.
+- [ ] Contexto e histórico.
+- [ ] Automações.
+- [ ] Integrações com canais.
+
+### Fase 5 — Comercialização
+
+- [ ] Planos.
+- [ ] Assinaturas.
+- [ ] Pagamentos.
+- [ ] Controle de limites.
+- [ ] Gestão de cobrança.
+
+### Fase 6 — Experiência do usuário
+
+- [ ] Frontend.
+- [ ] Dashboard.
+- [ ] Painel administrativo.
+- [ ] Interface de atendimento.
+- [ ] Configurações da organização.
+
+### Fase 7 — Preparação para produção
+
+- [ ] Testes completos.
+- [ ] Auditoria de segurança.
+- [ ] Monitoramento.
+- [ ] Estratégia de backup.
+- [ ] Deploy.
+- [ ] Testes de aceitação.
+- [ ] Documentação operacional.
+
+---
+
+## Contribuição e manutenção
+
+O repositório é privado e seu desenvolvimento é controlado.
+
+Diretrizes de manutenção:
+
+- Preservar a branch principal de produção.
+- Desenvolver e validar mudanças em branches apropriadas.
+- Manter migrations versionadas.
+- Não modificar arquivos gerados manualmente.
+- Executar testes antes de integrar alterações.
+- Documentar mudanças arquiteturais relevantes.
+- Não incluir segredos ou credenciais nos commits.
+- Revisar alterações de banco antes de sua aplicação.
+
+---
+
+## Licença
+
+Projeto privado e proprietário.
+
+Todos os direitos reservados. A utilização, cópia, distribuição ou modificação do código depende de autorização expressa do titular.
+
+---
+
+**Nexora AI — Atendimento inteligente. Automação. Conexões que impulsionam negócios.**
