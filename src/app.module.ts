@@ -10,7 +10,6 @@ import { ChannelsModule } from './channels/channels.module.js';
 import { DepartmentsModule } from './departments/departments.module.js';
 import { AiModule } from './ai/ai.module.js';
 import { ConfigModule } from '@nestjs/config';
-import { PrismaService } from './prisma.service.js';
 
 @Module({
   imports: [
@@ -24,14 +23,7 @@ import { PrismaService } from './prisma.service.js';
     DepartmentsModule,
     AiModule,
   ],
-  
   controllers: [AppController],
-  providers: [AppService, PrismaService],
+  providers: [AppService],
 })
-
-
-
-
-
-
 export class AppModule {}
